@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entidades — CMS Montes Claros · Recomposição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D2E5A;--blue:#1B6CB5;--green:#1E8A4A;--yellow:#F5C400;
+  --white:#FFFFFF;--off:#F7F8FA;--ink:#111827;--muted:#6B7280;
+  --border:#E5E7EB;--text:#374151;--red:#DC2626;--orange:#D97706;
+  --font-d:'Montserrat',sans-serif;--font-b:'Open Sans',sans-serif;
+  --r-sm:6px;--r-md:12px;--r-lg:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--off);color:var(--text);font-family:var(--font-b);line-height:1.6;min-height:100vh}
+.stripe{height:4px;background:linear-gradient(to right,#F5C400 33.3%,#1E8A4A 33.3% 66.6%,#1B6CB5 66.6%)}
+.topbar{background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:56px;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(13,46,90,.3)}
+.brand{font-family:var(--font-d);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:white;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand-bar{width:3px;height:22px;background:var(--yellow);border-radius:2px}.brand span{color:var(--yellow)}
+.nav{display:flex;gap:2px}.nav a{font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 13px;border-radius:var(--r-sm);transition:all .18s}
+.nav a:hover{color:var(--yellow);background:rgba(245,196,0,.08)}.nav a.active{color:var(--yellow);background:rgba(245,196,0,.12)}
+.hero{background:var(--navy);padding:40px 48px 36px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-80px;right:-80px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,0,.09) 0%,transparent 65%);pointer-events:none}
+.eyebrow{font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:20px;height:2px;background:var(--yellow)}
+.hero h1{font-family:var(--font-d);font-size:clamp(26px,3vw,42px);font-weight:900;letter-spacing:-2px;line-height:.95;color:white;margin-bottom:8px;position:relative;z-index:1}
+.hero h1 em{color:var(--yellow);font-style:normal}
+.hero p{font-size:13px;color:rgba(255,255,255,.5);font-weight:300;position:relative;z-index:1}
+main{max-width:1360px;margin:0 auto;padding:32px 48px}
+@media(max-width:768px){.topbar,.hero,main{padding-left:20px;padding-right:20px}}
+
+.stats-bar{display:flex;gap:0;background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:20px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.sb-item{flex:1;padding:16px 20px;border-right:1px solid var(--border);display:flex;align-items:center;gap:14px}
+.sb-item:last-child{border-right:none}
+.sb-color{width:4px;height:36px;border-radius:2px;flex-shrink:0}
+.sb-num{font-family:var(--font-d);font-size:1.8rem;font-weight:900;letter-spacing:-1px;line-height:1}
+.sb-lbl{font-family:var(--font-d);font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.sb-item.green .sb-num{color:var(--green)}.sb-item.green .sb-color{background:var(--green)}
+.sb-item.yellow .sb-num{color:#9A7D00}.sb-item.yellow .sb-color{background:var(--yellow)}
+.sb-item.red .sb-num{color:var(--red)}.sb-item.red .sb-color{background:var(--red)}
+.sb-item.gray .sb-num{color:var(--muted)}.sb-item.gray .sb-color{background:var(--muted)}
+.sb-item.purple .sb-num{color:#7C3AED}.sb-item.purple .sb-color{background:#7C3AED}
+
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px;padding:14px 18px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.fb{background:var(--off);border:1.5px solid var(--border);color:var(--muted);padding:6px 16px;border-radius:var(--r-sm);cursor:pointer;font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .15s}
+.fb:hover{border-color:var(--blue);color:var(--blue)}.fb.active{background:var(--navy);border-color:var(--navy);color:white}
+.search-w{position:relative}
+.search-w input{padding:7px 12px 7px 30px;width:240px;background:var(--off);border:1.5px solid var(--border);color:var(--ink);border-radius:var(--r-sm);font-size:13px;outline:none;transition:border-color .2s;font-family:var(--font-b)}
+.search-w input:focus{border-color:var(--blue)}
+.search-w::before{content:'🔍';position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none}
+.fc{margin-left:auto;font-family:var(--font-d);font-size:11px;color:var(--muted);font-weight:600}
+
+.ent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(308px,1fr));gap:12px}
+.ent-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:18px 20px;cursor:pointer;transition:all .2s;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.ent-card:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(27,108,181,.12);transform:translateY(-1px)}
+.ent-card.manual{border-left:3px solid #7C3AED}
+.ent-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ent-name{font-family:var(--font-d);font-size:.9rem;font-weight:700;line-height:1.3;flex:1;color:var(--navy);letter-spacing:-.2px}
+
+.stag{display:inline-block;padding:3px 10px;border-radius:var(--r-sm);font-family:var(--font-d);font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+.stag.COMPLETO{background:#D1FAE5;color:#065F46}
+.stag.PENDENTE{background:#FEF3C7;color:#92400E}
+.stag.IMPEDIDO{background:#FEE2E2;color:#991B1B}
+.stag.SEM_RESPOSTA,.stag.NAO_RESPONDEU{background:#F3F4F6;color:var(--muted)}
+.stag.INCOMPLETO{background:#FEF3C7;color:#92400E}
+.stag.manual-badge{background:rgba(124,58,237,.12);color:#5B21B6;border:1px solid rgba(124,58,237,.25);font-size:8.5px;padding:2px 7px}
+
+.ent-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mtag{background:var(--off);border:1px solid var(--border);font-family:var(--font-d);font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px;color:var(--muted)}
+
+.docs-row{display:flex;gap:5px;align-items:center}
+.di{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.72rem;border:1px solid var(--border)}
+.di.ok{background:#D1FAE5;border-color:#A7F3D0}.di.no{background:#FEE2E2;border-color:#FECACA}.di.na{background:var(--off);border-color:var(--border);opacity:.5}
+.di-hint{font-size:11px;color:var(--muted);margin-left:auto}
+
+/* tooltip de observação */
+.obs-wrap{position:relative;display:inline-block;vertical-align:middle}
+.obs-icon{cursor:help;font-size:.8rem;margin-left:5px;opacity:.65}
+.obs-tooltip{position:absolute;bottom:calc(100% + 6px);left:0;background:var(--navy);color:white;font-family:var(--font-b);font-size:11.5px;padding:7px 11px;border-radius:var(--r-sm);width:220px;white-space:normal;z-index:99;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 4px 16px rgba(0,0,0,.2);line-height:1.4}
+.obs-wrap:hover .obs-tooltip{opacity:1}
+
+.mo{position:fixed;inset:0;background:rgba(13,46,90,.6);backdrop-filter:blur(2px);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mo.open{opacity:1;pointer-events:all}
+.mo-box{background:var(--white);border-radius:var(--r-lg);max-width:640px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.mo-stripe{height:4px;background:linear-gradient(to right,#F5C400 33%,#1E8A4A 33% 66%,#1B6CB5 66%);border-radius:var(--r-lg) var(--r-lg) 0 0}
+.mo-inner{padding:28px 32px}
+.mo-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.mo-hdr h2{font-family:var(--font-d);font-size:1.1rem;font-weight:900;letter-spacing:-.5px;color:var(--navy)}
+.mo-close{background:var(--off);border:1px solid var(--border);color:var(--muted);font-size:1rem;cursor:pointer;border-radius:var(--r-sm);width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mo-close:hover{background:var(--border);color:var(--ink)}
+.mo-sec{margin-bottom:18px}
+.mo-sec-title{font-family:var(--font-d);font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;padding-bottom:7px;border-bottom:2px solid var(--blue)}
+.mo-row{display:flex;gap:12px;margin-bottom:7px;font-size:13.5px}
+.mo-lbl{color:var(--muted);width:150px;flex-shrink:0;font-size:13px}.mo-val{color:var(--ink);word-break:break-word;font-weight:500}
+
+.empty{grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);font-size:14px}
+.empty strong{display:block;font-family:var(--font-d);font-size:1.1rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<nav class="topbar">
+  <a class="brand" href="index.html"><div class="brand-bar"></div>CMS · <span>Montes Claros</span></a>
+  <div class="nav">
+    <a href="index.html">Dashboard</a>
+    <a href="entidades.html" class="active">Entidades</a>
+    <a href="conselheiros.html">Conselheiros</a>
+    <a href="inscricoes.html">Inscrições</a>
+    <a href="painel.html">Painel Admin</a>
+  </div>
+</nav>
+<div class="hero">
+  <div class="eyebrow">Conselho Municipal de Saúde · Montes Claros</div>
+  <h1><em>Entidades</em></h1>
+  <p>Status do processo de recomposição por entidade — clique para ver detalhes</p>
+</div>
+<main>
+  <div class="stats-bar">
+    <div class="sb-item green"><div class="sb-color"></div><div><div class="sb-num" id="s-comp">—</div><div class="sb-lbl">Completo</div></div></div>
+    <div class="sb-item yellow"><div class="sb-color"></div><div><div class="sb-num" id="s-pend">—</div><div class="sb-lbl">Pendente</div></div></div>
+    <div class="sb-item red"><div class="sb-color"></div><div><div class="sb-num" id="s-imp">—</div><div class="sb-lbl">Impedido</div></div></div>
+    <div class="sb-item gray"><div class="sb-color"></div><div><div class="sb-num" id="s-sem">—</div><div class="sb-lbl">Sem Resposta</div></div></div>
+    <div class="sb-item purple"><div class="sb-color"></div><div><div class="sb-num" id="s-man">—</div><div class="sb-lbl">Status Manual</div></div></div>
+  </div>
+  <div class="filter-bar">
+    <div class="search-w"><input id="search" placeholder="Buscar entidade..." oninput="filtrar()"></div>
+    <button class="fb active" onclick="setF(this,'TODOS')">Todos</button>
+    <button class="fb" onclick="setF(this,'COMPLETO')">✅ Completo</button>
+    <button class="fb" onclick="setF(this,'PENDENTE')">⏳ Pendente</button>
+    <button class="fb" onclick="setF(this,'IMPEDIDO')">🚫 Impedido</button>
+    <button class="fb" onclick="setF(this,'SEM_RESPOSTA')">📭 Sem Resposta</button>
+    <span class="fc" id="fc">—</span>
+  </div>
+  <div class="ent-grid" id="grid">
+    <div class="empty"><strong>Carregando...</strong>Buscando entidades</div>
+  </div>
+</main>
+<div class="mo" id="mo" onclick="closeMo(event)">
+  <div class="mo-box"><div class="mo-stripe"></div><div class="mo-inner" id="mo-inner"></div></div>
+</div>
+<script>
+const API_URL="https://script.google.com/macros/s/AKfycbzs2jQ0EQhMBhmo-jsVKxo1KXxP35gNHU3i60OkrudB36kp_8aJpbN33CVvtV3ttzHo-g/exec";
+let todas=[]; let filtroStatus="TODOS";
+function t(id,v){const e=document.getElementById(id);if(e)e.textContent=v}
+
+async function load(){
+  try {
+    const d=await fetch(`${API_URL}?action=getEntidades`).then(r=>r.json());
+    if(!d.ok)return;
+    todas=d.entidades||[];
+    t("s-comp",d.resumo.completo); t("s-pend",d.resumo.pendente);
+    t("s-imp",d.resumo.impedido); t("s-sem",d.resumo.semResposta);
+    t("s-man",d.resumo.manuais||0);
+    filtrar();
+  } catch(e){
+    document.getElementById("grid").innerHTML=`<div class="empty"><strong>Erro ao carregar</strong>${e.message}</div>`;
+  }
+}
+
+function setF(btn,status){
+  document.querySelectorAll(".fb").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active"); filtroStatus=status; filtrar();
+}
+
+function filtrar(){
+  const q=(document.getElementById("search").value||"").toLowerCase();
+  let l=todas;
+  if(filtroStatus!=="TODOS"){
+    l=l.filter(e=>filtroStatus==="SEM_RESPOSTA"
+      ?(e.status==="SEM_RESPOSTA"||e.status==="NAO_RESPONDEU")
+      :e.status===filtroStatus);
+  }
+  if(q) l=l.filter(e=>e.nome.toLowerCase().includes(q));
+  render(l); t("fc",l.length+" de "+todas.length);
+}
+
+function lbl(s){return{COMPLETO:"✅ Completo",PENDENTE:"⏳ Pendente",IMPEDIDO:"🚫 Impedido",
+  SEM_RESPOSTA:"📭 Sem Resposta",NAO_RESPONDEU:"📭 Sem Resposta",INCOMPLETO:"⚠ Incompleto"}[s]||s}
+
+function render(lista){
+  const g=document.getElementById("grid");
+  if(!lista.length){g.innerHTML=`<div class="empty"><strong>Nenhuma entidade encontrada</strong>Tente ajustar os filtros</div>`;return}
+  g.innerHTML=lista.map(e=>{
+    const ren=e.renovacao; const cons=e.conselheiro;
+    const iO=ren?(ren.oficioOk?"ok":"no"):"na";
+    const iT=ren?(ren.titular?.nome?"ok":"no"):"na";
+    const iS=ren?(ren.suplente?.nome?"ok":"no"):"na";
+    const iD=ren?(ren.declaracao?"ok":"no"):"na";
+    const seg=cons?.segmento||ren?.area||"";
+    const mand=cons?`${cons.mandato}º Mandato`:"";
+    const sub=ren?.substituicao&&ren.substituicao!=="nenhuma"?`Sub. ${ren.substituicao}`:"";
+    const isManual=e.statusFonte==="MANUAL";
+    const obsHtml=e.observacao?`<span class="obs-wrap"><span class="obs-icon">ℹ️</span><span class="obs-tooltip">${e.observacao}</span></span>`:"";
+    return `<div class="ent-card${isManual?" manual":""}" onclick='openMo(${JSON.stringify(e).replace(/'/g,"&#39;")})'>
+      <div class="ent-top">
+        <div class="ent-name">${e.nome}${obsHtml}</div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+          <span class="stag ${e.status}">${lbl(e.status)}</span>
+          ${isManual?`<span class="stag manual-badge">✏️ Manual</span>`:""}
+        </div>
+      </div>
+      <div class="ent-meta">
+        ${seg?`<span class="mtag">${seg}</span>`:""}
+        ${mand?`<span class="mtag">${mand}</span>`:""}
+        ${sub?`<span class="mtag">${sub}</span>`:""}
+      </div>
+      <div class="docs-row">
+        <div class="di ${iO}" title="Ofício">📄</div>
+        <div class="di ${iT}" title="Titular">👤</div>
+        <div class="di ${iS}" title="Suplente">👥</div>
+        <div class="di ${iD}" title="Declaração">📝</div>
+        <span class="di-hint">ver detalhes →</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function openMo(e){
+  const ren=e.renovacao; const cons=e.conselheiro; const ins=e.inscricao;
+  let h=`<div class="mo-hdr">
+    <div>
+      <h2>${e.nome}</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+        <span class="stag ${e.status}">${lbl(e.status)}</span>
+        ${e.statusFonte==="MANUAL"?`<span class="stag manual-badge">✏️ Status Manual</span>`:""}
+      </div>
+    </div>
+    <button class="mo-close" onclick="document.getElementById('mo').classList.remove('open')">✕</button>
+  </div>`;
+
+  if(e.observacao) h+=`<div style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:var(--r-sm);padding:10px 14px;margin-bottom:18px;font-size:13px">
+    <strong style="font-family:var(--font-d);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#7C3AED">Observação (admin)</strong>
+    <div style="margin-top:4px;color:var(--ink)">${e.observacao}</div>
+  </div>`;
+
+  if(cons) h+=`<div class="mo-sec">
+    <div class="mo-sec-title">Conselheiro Atual</div>
+    <div class="mo-row"><span class="mo-lbl">Segmento</span><span class="mo-val">${cons.segmento}</span></div>
+    ${cons.subtipo?`<div class="mo-row"><span class="mo-lbl">Subtipo</span><span class="mo-val">${cons.subtipo}</span></div>`:""}
+    <div class="mo-row"><span class="mo-lbl">Cadeira</span><span class="mo-val">${cons.cadeira||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">Mandato</span><span class="mo-val">${cons.mandato}º</span></div>
+    <div class="mo-row"><span class="mo-lbl">Situação</span><span class="mo-val">${cons.impedido?'🚫 Impedido (2º mandato)':'✅ Apto à recondução'}</span></div>
+  </div>`;
+
+  if(ren) h+=`<div class="mo-sec">
+    <div class="mo-sec-title">Renovação</div>
+    <div class="mo-row"><span class="mo-lbl">Ofício confirmado</span><span class="mo-val">${ren.oficioOk?"✅ Sim":"❌ Não"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">Substituição</span><span class="mo-val">${ren.substituicao}</span></div>
+    <div class="mo-row"><span class="mo-lbl">Área de atuação</span><span class="mo-val">${ren.area||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">E-mail</span><span class="mo-val">${ren.email||"—"}</span></div>
+  </div>
+  <div class="mo-sec">
+    <div class="mo-sec-title">Titular Indicado</div>
+    <div class="mo-row"><span class="mo-lbl">Nome</span><span class="mo-val">${ren.titular?.nome||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">Telefone</span><span class="mo-val">${ren.titular?.telefone||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">E-mail</span><span class="mo-val">${ren.titular?.email||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">CPF</span><span class="mo-val">${ren.titular?.cpf||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">Exerce direção</span><span class="mo-val">${ren.titular?.exerceDirecao||"—"}</span></div>
+  </div>
+  <div class="mo-sec">
+    <div class="mo-sec-title">Suplente Indicado</div>
+    <div class="mo-row"><span class="mo-lbl">Nome</span><span class="mo-val">${ren.suplente?.nome||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">Telefone</span><span class="mo-val">${ren.suplente?.telefone||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">E-mail</span><span class="mo-val">${ren.suplente?.email||"—"}</span></div>
+  </div>
+  <div class="mo-sec">
+    <div class="mo-sec-title">Documentação</div>
+    <div class="mo-row"><span class="mo-lbl">Declaração</span><span class="mo-val">${ren.declaracao?"✅ Enviada":"❌ Faltante"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">Declarante</span><span class="mo-val">${ren.nomeDeclarante||"—"} ${ren.cargoDeclarante?"("+ren.cargoDeclarante+")":""}</span></div>
+    ${ren.oficio?`<div class="mo-row"><span class="mo-lbl">Ofício</span><span class="mo-val"><a href="${ren.oficio}" target="_blank" style="color:var(--blue)">🔗 Abrir documento</a></span></div>`:""}
+  </div>`;
+
+  if(ins) h+=`<div class="mo-sec">
+    <div class="mo-sec-title">Inscrição</div>
+    <div class="mo-row"><span class="mo-lbl">Segmento</span><span class="mo-val">${ins.segmento||"—"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">CNPJ</span><span class="mo-val">${ins.cnpj||"—"} ${ins.cnpjValido?"✅":"❌"}</span></div>
+    <div class="mo-row"><span class="mo-lbl">Documentos</span><span class="mo-val">${ins.docsOk}/${ins.totalDocs} ${ins.docsFaltantes?.length?`— faltam: ${ins.docsFaltantes.join(", ")}`:"✅"}</span></div>
+  </div>`;
+
+  if(e.avaliacoes?.length) h+=`<div class="mo-sec">
+    <div class="mo-sec-title">Anotações da Comissão</div>
+    ${e.avaliacoes.map(a=>`<div style="background:var(--off);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 13px;margin-bottom:7px;font-size:13px">
+      <div style="color:var(--muted);font-size:11px;margin-bottom:3px">${a.timestamp} · ${a.autor}</div>
+      ${a.nota?`<div style="color:var(--orange);font-weight:700;font-size:12px;margin-bottom:3px">${a.nota}</div>`:""}
+      <div>${a.anotacao}</div>
+    </div>`).join("")}
+  </div>`;
+
+  document.getElementById("mo-inner").innerHTML=h;
+  document.getElementById("mo").classList.add("open");
+}
+function closeMo(e){if(e.target===document.getElementById("mo"))document.getElementById("mo").classList.remove("open")}
+document.addEventListener("DOMContentLoaded",load);
+</script>
+</body>
+</html>
